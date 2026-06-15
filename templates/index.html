@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Waste Classification System</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg,#43cea2,#185a9d);
+        }
+
+        .container{
+            width:550px;
+            background:white;
+            padding:25px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header-img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            border-radius:15px;
+        }
+
+        h1{
+            margin-top:15px;
+            color:#2c3e50;
+        }
+
+        .upload-box{
+            margin-top:20px;
+            padding:25px;
+            border:2px dashed #3498db;
+            border-radius:12px;
+            background:#f7fbff;
+        }
+
+        .upload-box p{
+            margin-bottom:15px;
+            color:#555;
+        }
+
+        input[type=file]{
+            margin:15px 0;
+            font-size:15px;
+        }
+
+        button{
+            padding:12px 25px;
+            border:none;
+            border-radius:8px;
+            background:#3498db;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#217dbb;
+        }
+
+        .footer{
+            margin-top:20px;
+            color:#666;
+            font-size:14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img
+        class="header-img"
+        src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="Waste Management"
+    >
+
+    <h1>♻ Waste Classification System</h1>
+
+    <!-- IMPORTANT FORM -->
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <p>Upload your waste image below</p>
+
+            <!-- MUST HAVE name="file" -->
+            <input type="file" name="file" accept="image/*" required>
+
+            <br>
+
+            <button type="submit">
+                Predict Waste Type
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="footer">
+        Organic • Recyclable • Hazardous
+    </div>
+
+</div>
+
+</body>
+</html>

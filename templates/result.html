@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Waste Classification Result</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background:linear-gradient(135deg,#43cea2,#185a9d);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .box{
+            width:700px;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            color:#2c3e50;
+            margin-bottom:20px;
+        }
+
+        .result-img{
+            width:220px;
+            height:220px;
+            object-fit:cover;
+            border-radius:15px;
+            border:4px solid #3498db;
+            margin-bottom:20px;
+        }
+
+        .result-card{
+            background:#f8f9fa;
+            padding:20px;
+            border-radius:15px;
+            margin-top:15px;
+        }
+
+        .result-type{
+            font-size:28px;
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+
+        .organic{
+            color:#27ae60;
+        }
+
+        .recyclable{
+            color:#2980b9;
+        }
+
+        .hazardous{
+            color:#e74c3c;
+        }
+
+        .confidence{
+            font-size:18px;
+            color:#555;
+            margin-bottom:15px;
+        }
+
+        .method{
+            font-size:20px;
+            font-weight:bold;
+            color:#2c3e50;
+        }
+
+        ul{
+            text-align:left;
+            width:80%;
+            margin:auto;
+            margin-top:10px;
+        }
+
+        li{
+            margin:8px 0;
+            font-size:16px;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:25px;
+            padding:12px 25px;
+            background:#3498db;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        .btn:hover{
+            background:#217dbb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>♻ Waste Classification Result</h1>
+
+    {% if data %}
+
+        <img class="result-img"
+             src="{{ url_for('static', filename=data.img) }}"
+             alt="Uploaded Waste Image">
+
+        <div class="result-card">
+
+            {% if data.result|lower == "organic" %}
+                <div class="result-type organic">
+                    🟢 Organic Waste
+                </div>
+            {% elif data.result|lower == "recyclable" %}
+                <div class="result-type recyclable">
+                    🔵 Recyclable Waste
+                </div>
+            {% else %}
+                <div class="result-type hazardous">
+                    🔴 Hazardous Waste
+                </div>
+            {% endif %}
+
+            <div class="confidence">
+                Confidence: <strong>{{ data.confidence }}%</strong>
+            </div>
+
+            <hr>
+
+            <h3>♻ Recommended Disposal Method</h3>
+            <p class="method">{{ data.method }}</p>
+
+            <h3>📋 Disposal Steps</h3>
+
+            <ul>
+                {% for step in data.steps %}
+                    <li>{{ step }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+    {% else %}
+
+        <h2>No prediction data found.</h2>
+
+    {% endif %}
+
+    <a href="/" class="btn">🔄 Classify Another Image</a>
+
+</div>
+
+</body>
+</html>
